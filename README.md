@@ -10,6 +10,44 @@ OpsPulse is a lightweight incident tracker for recording service issues, reviewi
 - See a summary of total, open, and critical incidents in the current result set.
 - Use the JSON API directly or through the frontend.
 
+## Technologies used
+
+- **Frontend:** React, JavaScript, Vite, CSS, and Axios.
+- **Backend:** Node.js and Express.
+- **Database and ODM:** MongoDB and Mongoose.
+- **Supporting tools:** Nodemon for backend development, Oxlint for frontend linting, and dotenv for backend configuration.
+
+## Screenshots and demonstration
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Dashboard overview</strong><br><br>
+      <img src="./screenshots/opuspulse.png" alt="OpsPulse dashboard overview" width="420">
+    </td>
+    <td align="center" width="50%">
+      <strong>Logging an incident</strong><br><br>
+      <img src="./screenshots/log_incident.png" alt="Incident logging form and incident list" width="420">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Filtering incidents</strong><br><br>
+      <img src="./screenshots/filtered.png" alt="Incident list filtered by severity" width="420">
+    </td>
+    <td align="center" width="50%">
+      <strong>After deleting an incident</strong><br><br>
+      <img src="./screenshots/after_delete.png" alt="Dashboard after deleting an incident" width="420">
+    </td>
+  </tr>
+</table>
+
+Short demo flow:
+
+1. Open the dashboard and review the incident summary and recent incidents.
+2. Log an incident with a service name, severity, status, and description.
+3. Filter the list, change an incident's status, or delete an incident.
+
 ## Requirements
 
 - Node.js `^20.19.0` or `>=22.12.0` (Vite 8 requirement).
@@ -191,3 +229,14 @@ frontend/
   index.html
   vite.config.js
 ```
+
+## AI development experience (Code0)
+
+Code0 was used as an AI development assistant to explore the existing code, trace behavior across the frontend and API, identify edge cases, and help with implementation and documentation. AI-generated findings and changes were checked against the repository and manually verified rather than accepted without review.
+
+Specific Code0-assisted tasks during development:
+
+1. **Traced the request and error flow** for incident creation, following `POST /api/incidents` through the route, Mongoose model, and error middleware. The route list was also checked to confirm there is no individual-incident `GET` endpoint.
+2. **Audited routes and error handling** for validation and failure cases, including non-object request bodies and database/network errors. Findings were compared with the implementation and recorded as known limitations where they remain unresolved.
+3. **Refreshed the frontend dashboard** with a responsive light theme, clearer incident summaries, severity styling, and improved form and filter presentation.
+4. **Created and expanded project documentation** covering setup, architecture, API behavior, and current limitations.
