@@ -238,5 +238,3 @@ Specific Code0-assisted tasks during development:
 
 1. **Traced the request and error flow** for incident creation, following `POST /api/incidents` through the route, Mongoose model, and error middleware. The route list was also checked to confirm there is no individual-incident `GET` endpoint.
 2. **Audited routes and error handling** for validation and failure cases, including non-object request bodies and database/network errors. Findings were compared with the implementation and recorded as known limitations where they remain unresolved.
-3. **Refreshed the frontend dashboard** with a responsive light theme, clearer incident summaries, severity styling, and improved form and filter presentation.
-4. **Created and expanded project documentation** covering setup, architecture, API behavior, and current limitations.
