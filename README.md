@@ -209,6 +209,7 @@ curl.exe -X PATCH "http://localhost:5000/api/incidents/<id>" `
 - **Request shapes are not explicitly checked.** In particular, `POST` does not validate that the JSON body is an object before passing it to Mongoose.
 - **Health is basic.** `/health` returns a simple API status and does not provide detailed readiness or database diagnostics.
 - **Database/network failures are not distinguished.** Unhandled backend errors, including database connectivity failures, generally use the default `500` response.
+- **Some client-facing API errors are generic.** The frontend falls back to general messages when an Axios error has no backend-provided error message.
 - **Automated tests are absent.** The backend `npm test` command is only a placeholder; the frontend provides build and lint commands but no test script.
 
 ## Project layout
@@ -232,9 +233,9 @@ frontend/
 
 ## AI development experience (Code0)
 
-Code0 was used as an AI development assistant to explore the existing code, trace behavior across the frontend and API, identify edge cases, and help with implementation and documentation. AI-generated findings and changes were checked against the repository and manually verified rather than accepted without review.
+Code0 was used to analyze API behavior and perform a focused bug-hunt across the incident routes, error middleware, and frontend error handling. Findings were independently checked against the source before they were documented or acted on.
 
-Specific Code0-assisted tasks during development:
+The Code0 development notes record these tasks:
 
-1. **Traced the request and error flow** for incident creation, following `POST /api/incidents` through the route, Mongoose model, and error middleware. The route list was also checked to confirm there is no individual-incident `GET` endpoint.
-2. **Audited routes and error handling** for validation and failure cases, including non-object request bodies and database/network errors. Findings were compared with the implementation and recorded as known limitations where they remain unresolved.
+1. **End-to-end request and error-flow trace:** Followed `POST /api/incidents` through the route, `Incident` model, and error middleware to map Mongoose `ValidationError` and `CastError` responses. The routes were independently checked to confirm there is no `GET /api/incidents/:id` endpoint, and the `400` JSON error behavior was verified.
+2. **Bug-hunter audit of routes and error handling:** Checked the routes, error middleware, and frontend error flow. The audit identified the lack of an explicit non-object request-body guard, database/network failures returning `500` instead of `503`, and generic Axios error messaging. The form error path was restored; the remaining gaps were documented for follow-up in the limitations above.
