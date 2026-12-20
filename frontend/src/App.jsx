@@ -39,14 +39,17 @@ export default function App() {
   }, [load]);
 
   async function handleCreate(payload) {
-    setBusy(true);
-    try {
-      await createIncident(payload);
-      await load();
-    } finally {
-      setBusy(false);
-    }
+  setBusy(true);
+  setError('');
+  try {
+    await createIncident(payload);
+    await load();
+  } catch (err) {
+    setError(err.response?.data?.error || 'Could not create incident.');
+  } finally {
+    setBusy(false);
   }
+}
 
   async function handleStatusChange(id, status) {
     try {
